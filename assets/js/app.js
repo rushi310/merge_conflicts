@@ -86,3 +86,28 @@ function createTable(arr){
     student.innerHTML=result;
 }
 createTable(stdsArr);
+
+ //Add functionality 
+
+ function onstdAdd(eve){
+    
+    eve.preventDefault();
+
+    let stdobj = {
+        stdId : Date.now(),
+        fname : fnameControl.value,
+        lname : lnameControl.value,
+        email : emailControl.value,
+        contact : contactControl.value,
+        bloodGroup : bloodGroupControl.value,
+        
+    }
+
+    stdsArr.push(stdobj);
+    createTable(stdsArr);
+    stdForm.reset();
+ }
+ stdForm.addEventListener('submit',onstdAdd);
+
+
+ 
