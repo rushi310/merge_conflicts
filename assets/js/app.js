@@ -86,3 +86,18 @@ function createTable(arr){
     student.innerHTML=result;
 }
 createTable(stdsArr);
+
+// Remove Functionality
+
+function onRemove(ele){
+    let getconfirm = confirm('Are you sure?')
+    if(getconfirm){
+        let REMOVE_ID = ele.dataset.id;
+        let removeIndex = stdsArr.findIndex(t=> t.stdId == REMOVE_ID)
+        stdsArr.splice(removeIndex,1)
+
+        let li = document.getElementById(REMOVE_ID)
+        li.remove()
+        createTable(stdsArr);
+    }
+}
